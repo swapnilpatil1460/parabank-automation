@@ -16,7 +16,7 @@ public class HomePage {
     private WebDriverWait wait;
     
     
-    @FindBy(linkText = "Open New Account")
+    @FindBy(xpath = "//a[text()='Open New Account']")
     private WebElement openAccountLink;
 
     @FindBy(linkText = "Transfer Funds")

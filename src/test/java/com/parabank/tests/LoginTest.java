@@ -6,10 +6,15 @@ import com.parabank.pages.LoginPage;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -18,17 +23,28 @@ public class LoginTest extends BaseTest {
 	
 	
     @Test
-    public void validLogin() {
-    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    public void validLogin() throws InterruptedException {
+    	
+    	Wait<WebDriver> wait= new FluentWait<WebDriver>(driver)
+    			.withTimeout(Duration.ofSeconds(15))
+    			.pollingEvery(Duration.ofSeconds(2))
+    			 .ignoring(NoSuchElementException.class)   // Exceptions to ignore
+    	          .ignoring(StaleElementReferenceException.class);
+    	
         LoginPage login = new LoginPage(driver);
         login.login("john", "demo"); // adjust credentials if needed
        // HomePage home = new HomePage(driver);
         //Assert.assertTrue(home.isLoggedIn(), "User should be logged in");
-      // String expected= "Log Out";
-        List<WebElement> actual= wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath("//a[text()='Log Out']")));
-        System.out.println(actual.toString());
-
-        //Assert.assertEquals(expected, actual, "Log in Successfull:");
+        
+        String expected= "Log Out";
+     
+        WebElement logout = wait.until(ExpectedConditions.presenceOfElementLocated(
+                By.xpath("//a[text()='Log Out']")
+        ));       
+        
+        String actual= logout.getText();
+        
+        Assert.assertEquals(expected, actual, "Log in Successfull:");
         System.out.print(actual);
     }
 
