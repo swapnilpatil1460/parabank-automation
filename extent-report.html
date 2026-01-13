@@ -1,0 +1,44 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>ParaBank Automation - Placeholder Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; }
+    h1 { color: #2b6cb0; }
+    .note { background:#f7fafc; border-left:4px solid #cbd5e0; padding:1rem; }
+    pre { background:#f1f5f9; padding:1rem; overflow:auto; }
+  </style>
+</head>
+<body>
+  <h1>ParaBank Automation — Placeholder Report</h1>
+  <p>Generated: 2026-01-12 22:23:48 UTC</p>
+  <div class="note">
+    <strong>Note:</strong> This is a placeholder HTML file included so you have a visible report right away.
+    The real Extent HTML report is generated at test runtime by ExtentReports (ExtentSparkReporter) when you run the test suite.
+  </div>
+
+  <h2>How to generate the real report</h2>
+  <ol>
+    <li>Open a terminal in the project root (where <code>pom.xml</code> is).</li>
+    <li>Run: <pre>mvn clean test</pre></li>
+    <li>After the run, Extent will write the report to <code>reports/extent-report.html</code>.</li>
+  </ol>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li>Make sure JDK 11+ is installed.</li>
+    <li>If the <code>reports</code> directory is missing at runtime, ensure ExtentManager creates it (see example below).</li>
+  </ul>
+
+  <h2>Suggested ExtentManager fix (optional)</h2>
+  <pre>
+  // before attaching reporter
+  java.nio.file.Files.createDirectories(java.nio.file.Paths.get("reports"));
+  ExtentSparkReporter spark = new ExtentSparkReporter("reports/extent-report.html");
+  </pre>
+
+  <p>When you run tests, the real report (with charts & screenshots) will replace this placeholder.</p>
+</body>
+</html>

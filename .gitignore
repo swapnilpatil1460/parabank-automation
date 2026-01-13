@@ -1,0 +1,47 @@
+# Eclipse Core
+.project
+.classpath
+.settings/
+
+# Build Output
+bin/
+target/
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+
+# Logs and Reports
+*.log
+test-output/
+reports/
+screenshots/
+
+# IDE temporary files
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Local History
+.localhistory/
+
+# Workspace metadata
+.metadata/
+.matcon/
+.remote/
+
+# JAR files
+*.jar
+
+# Class files
+*.class
+
+# System files
+.DS_Store
+Thumbs.db
+
+# TestNG reports
+testng-results.xml
